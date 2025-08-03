@@ -69,7 +69,24 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "👋 স্বাগতম!\n\nনিচের কমান্ডগুলো ব্যবহার করো টাইমফ্রেম অনুযায়ী:\n"
         "/topmovers_1m\n/topmovers_5m\n/topmovers_15m\n"
-        "/topmovers_1h\n/topmovers_4h\n/topmovers_1d"
+        "/topmovers_1h\n/topmovers_4h\n/topmovers_1d\n"
+        "\nআরো সাহায্যের জন্য /help কমান্ড দিন।"
+    )
+
+# ✅ নতুন /help কমান্ড
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "🆘 সাহায্য:\n\n"
+        "আমি Binance এর সবচেয়ে গেইন করা কয়েনগুলো দেখাই টাইমফ্রেম অনুযায়ী।\n\n"
+        "ব্যবহারযোগ্য কমান্ড:\n"
+        "/start - পরিচিতি বার্তা\n"
+        "/topmovers_1m - গত ১ মিনিটে শীর্ষ কয়েন\n"
+        "/topmovers_5m - গত ৫ মিনিটে\n"
+        "/topmovers_15m - গত ১৫ মিনিটে\n"
+        "/topmovers_1h - ১ ঘণ্টা\n"
+        "/topmovers_4h - ৪ ঘণ্টা\n"
+        "/topmovers_1d - ১ দিন\n"
+        "/help - এই সাহায্য মেসেজ"
     )
 
 # Main Function
@@ -78,6 +95,7 @@ def main():
 
     # Command handlers
     app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("help", help_command))  # ✅ Add help command
     for tf in timeframes.keys():
         app.add_handler(CommandHandler(f"topmovers_{tf}", topmovers_handler))
 
